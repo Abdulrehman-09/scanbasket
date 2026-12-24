@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+:root{color:#102f2b;background:#f4f6f2;font:16px/1.5 Arial,sans-serif}
+body,h1,h2,p{margin:0}
+.wrap{width:min(100% - 44px,1060px);margin:auto}
+header{background:#103933;color:white}
+header .wrap,.row,strong{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{height:78px}
+strong{font-size:25px;letter-spacing:-1px}
+i{width:34px;height:27px;background:repeating-linear-gradient(90deg,#c7f283 0 3px,transparent 3px 6px,#c7f283 6px 8px,transparent 8px 10px,#c7f283 10px 15px,transparent 15px 18px)}
+.badge{font-size:14px;color:#d2f79e}
+.small{font:700 12px monospace;letter-spacing:1.8px;color:#537062;margin:44px 0 12px}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;line-height:1.12}
+.subtitle{margin:12px 0 30px;font-size:17px}
+p,footer{font-size:15px;color:#52675f}
+.columns{display:grid;grid-template-columns:1fr 1.13fr;gap:22px}
+section{padding:26px 28px;background:white;border:1px solid #d7e1da;border-radius:16px;min-width:0}
+section p{margin:5px 0 20px}
+h2{font-size:22px;letter-spacing:-.03em}
+button{border:0;background:none;color:#08705e;cursor:pointer;font:600 14px Arial;padding:7px 0}
+button:disabled{color:#657672;cursor:default}
+button:hover{text-decoration:underline}
+button:focus-visible,textarea:focus{outline:3px solid #85be80}
+.primary{background:#0b594c;border-radius:8px;color:white;padding:14px 22px;font-size:16px}
+textarea{background:#f8faf7;width:100%;padding:13px 17px;font:17px/1.55 monospace;letter-spacing:.03em;display:block;resize:vertical;border-radius:9px;border:1px solid #cad6cf;margin-bottom:18px;color:inherit}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{font-size:13px;color:#506c62;background:#f1f5f2}
+td,th{padding:9px 12px}
+td{font:16px/1.6 monospace;border-bottom:1px solid #dce5de}
+td:last-child,th:last-child{text-align:right}
+#feedback{margin-top:20px;max-height:170px;overflow:auto}
+#feedback div{color:#813813;background:#fff1dd;border-radius:9px;padding:12px 16px;font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
+#feedback .good{color:#155441;background:#e6f5db}
+footer{margin:22px auto 34px;font-size:14px}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.wrap{width:calc(100% - 30px)}section{padding:18px}.small{margin-top:26px}.subtitle{font-size:16px}strong{font-size:21px}.badge{font-size:12px}header .wrap{height:62px}td{font-size:14px}}

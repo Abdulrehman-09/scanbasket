@@ -1,0 +1,39 @@
+name: Share an integration
+description: Report an independent test or real deployment using ScanBasket.
+title: "[Integration] "
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Public project or integration link
+      description: Only link to material you have permission to share. Do not share shopping histories.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ScanBasket version
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How do you use it?
+      options:
+        - Evaluation
+        - Prototype
+        - Production
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What worked and what could be better?
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Optional public credit
+      options:
+        - label: You may link this project in the public adoption log.

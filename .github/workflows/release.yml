@@ -1,0 +1,37 @@
+name: Publish tagged release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify version and test
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          npm test
+          npm run smoke
+      - name: Prepare offline demo and installable package
+        run: |
+          node scripts/standalone.js
+          npm pack --silent
+          sha256sum *.tgz ScanBasket.html > SHA256SUMS
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "ScanBasket $GITHUB_REF_NAME" --notes-file RELEASE.md \
+            *.tgz ScanBasket.html SHA256SUMS

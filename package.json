@@ -1,0 +1,21 @@
+{
+  "name": "@abdulrehman-09/scanbasket",
+  "version": "0.1.0",
+  "description": "Validate grocery GTINs offline, combine equivalent scans and optionally look up food labels.",
+  "license": "MIT",
+  "author": "Abdul Rehman",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "exports": {
+    ".": {"types":"./src/index.d.ts","default":"./src/index.js"},
+    "./catalogue": {"types":"./src/catalogue.d.ts","default":"./src/catalogue.js"}
+  },
+  "files": ["src", "CHANGELOG.md", "docs/*.png"],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.js",
+    "example": "node examples/import.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "keywords": ["gtin", "barcode", "ean", "upc", "open-food-facts"]
+}

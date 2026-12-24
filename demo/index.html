@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScanBasket • Barcode lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><strong><i aria-hidden="true"></i>ScanBasket</strong><span class="badge">● &nbsp; Offline demo</span></div></header>
+<main class="wrap">
+<p class="small">BARCODE LAB &nbsp; / &nbsp; 01</p>
+<h1>Check a batch of scans</h1>
+<p class="subtitle">Group matching barcodes and spot typing errors before importing your list.</p>
+<div class="columns">
+<section>
+<div class="row"><h2><label for="codes">Scanned codes</label></h2><button id="reset">Load example</button></div>
+<p>Enter one GTIN per line. Keep leading zeros.</p>
+<textarea id="codes" spellcheck="false" autocapitalize="off" rows="7" maxlength="50000"></textarea>
+<div class="row"><button class="primary" id="check">Check scans &nbsp; →</button><button id="clear">Clear</button></div>
+</section>
+<section>
+<div class="row"><h2>Basket</h2><button id="save">Export JSON ↓</button></div>
+<p id="summary" role="status"></p>
+<table><thead><tr><th>14-digit key</th><th>Qty</th></tr></thead><tbody></tbody></table>
+<div id="feedback"></div>
+</section>
+</div>
+<footer>All checks run on this device. No uploads or product lookups.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
